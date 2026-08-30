@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ទំនាក់ទំនង - Ultra Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+        <header>
+          <a href="index.html" style="text-decoration: none; color: inherit;">
+            <div class="logo">CLOTHING STORE</div>
+          </a>
+            <nav>
+               <a href="index.html">ទំព័រដើម</a>
+               <a href="contact.html">ទំនាក់ទំនង</a>
+               <a href="admin/login.html" class="btn-cool">Admin Login</a>
+            </nav>
+        </header>
+
+    <div style="max-width: 600px; margin: 3rem auto; padding: 2rem;" class="card">
+        <h2 style="margin-bottom: 1.5rem;">📞 ទំនាក់ទំនងពួកយើង</h2>
+        
+        <div style="margin-bottom: 2rem;">
+            <p style="margin-bottom: 1rem;"><strong>លេខទូរស័ព្ទ៖</strong> <span id="display-phone">012 345 678</span></p>
+            
+            <div style="display: flex; gap: 10px;">
+                <a id="display-telegram" href="#" target="_blank" class="btn-cool" style="text-decoration: none; text-align: center;">
+                    💬 Telegram
+                </a>
+                <a id="display-facebook" href="#" target="_blank" class="btn-cool" style="text-decoration: none; text-align: center;">
+                    📘 Facebook
+                </a>
+            </div>
+        </div>
+        <h2 style="margin-bottom: 1.5rem;">បំពេញព័ត៌មានរបស់លោកអ្នកដើម្បីដឹកជញ្ជូន</h2>
+
+        <form id="contact-form">
+            <label>ឈ្មោះ Telegram របស់អ្នក</label>
+            <input type="text" required placeholder="ឧ. សុខ ជា">
+
+            <label>លេខទូរស័ព្ទ ឬ អ៊ីមែល</label>
+            <input type="text" required placeholder="ឧ. 012345678">
+
+            <label>សាររបស់អ្នក</label>
+            <textarea rows="4" required placeholder="សរសេរសារនៅទីនេះ..."></textarea>
+
+            <button type="submit" class="btn-cool" style="width: 100%; margin-top: 1rem;">ផ្ញើសារ</button>
+        </form>
+    </div>
+
+    <script>
+        async function loadContactLinks() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+
+                if (data) {
+                    if (data.telegramLink) document.getElementById('display-telegram').href = data.telegramLink;
+                    if (data.facebookLink) document.getElementById('display-facebook').href = data.facebookLink;
+                    if (data.phoneNumber) document.getElementById('display-phone').innerText = data.phoneNumber;
+                }
+            } catch (err) {
+                console.error('Error:', err);
+            }
+        }
+        loadContactLinks();
+    </script>
+</body>
+</html>

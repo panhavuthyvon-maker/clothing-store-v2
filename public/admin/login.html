@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Ultra Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="display: flex; align-items: center; justify-content: center; height: 100vh;">
+    <div class="card" style="width: 380px;">
+        <h2 style="text-align: center; margin-bottom: 1.5rem;">🔐 Admin System</h2>
+        <form id="login-form">
+            <input type="email" id="email" placeholder="អ៊ីមែល" required>
+            <input type="password" id="password" placeholder="ពាក្យសម្ងាត់" required>
+            <button type="submit" class="btn-cool" style="width: 100%;">ចូលប្រព័ន្ធ (Login)</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                localStorage.setItem('adminToken', data.token);
+                window.location.href = 'index.html';
+            } else {
+                alert(data.message || 'Login បរាជ័យ');
+            }
+        });
+    </script>
+    <script src="../js/login.js"></script>
+</body>
+</html>

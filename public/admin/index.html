@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ultra Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">⚙️ ADMIN DASHBOARD</div>
+        <button onclick="logout()" class="btn-cool" style="background: #ef4444;">ចាកចេញ</button>
+    </header>
+
+    <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem;">
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3>➕ បន្ថែមទំនិញថ្មី</h3>
+            <form id="add-product-form" style="margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <input type="text" id="p-name" placeholder="ឈ្មោះទំនិញ" required>
+                <input type="number" id="p-price" placeholder="តម្លៃ ($)" required step="0.01">
+                <input type="text" id="p-category" placeholder="ប្រភេទ (ឧ. អាវយឺត, ខោខូវប៊យ)" required>
+                <input type="number" id="p-stock" placeholder="ចំនួនក្នុងស្តុក" required>
+                <input type="text" id="p-sizes" placeholder="ទំហំ (ឧ. S,M,L,XL)">
+                <input type="text" id="p-colors" placeholder="ពណ៌ (ឧ. ខ្មៅ, ស, ក្រហម)">
+                <input type="file" id="p-image" accept="image/*" required style="grid-column: span 2;">
+                <button type="submit" class="btn-cool" style="grid-column: span 2;">រក្សាទុកទំនិញ</button>
+                </form> <!-- ត្រូវនៅខាងលើ -->
+
+<!-- ប្លុកបញ្ជីទំនិញនៅខាងក្រៅ Form -->
+                <div class="card" style="margin-top: 2rem;">
+                <h3>🛍️ បញ្ជីទំនិញទាំងអស់</h3>
+                <div id="products-list" style="margin-top: 1rem;"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>📦 បញ្ជីការកុម្ម៉ង់ (Orders)</h3>
+            <div id="orders-list" style="margin-top: 1rem;"><!-- Orders JS --></div>
+        </div>
+    </div>
+<div class="card" style="margin-top: 2rem;">
+    <h3>🔗 កែប្រែ Link ទំនាក់ទំនង</h3>
+    <form id="settings-form">
+        <label>លេខទូរស័ព្ទ</label>
+        <input type="text" id="phoneNumber" placeholder="ឧ. 012 345 678">
+
+        <label>Link Telegram</label>
+        <input type="text" id="telegramLink" placeholder="https://t.me/yourusername">
+
+        <label>Link Facebook</label>
+        <input type="text" id="facebookLink" placeholder="https://facebook.com/yourpage">
+
+        <button type="submit" class="btn-cool" style="margin-top: 1rem;">រក្សាទុក Link</button>
+    </form>
+</div>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
