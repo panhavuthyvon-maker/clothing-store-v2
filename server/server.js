@@ -33,18 +33,13 @@ app.delete('/api/products/:id', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🔥 Server running on port ${PORT}`));
-const path = require('path');
-
-// កំណត់ static folder
-// បន្ទាត់ទី ៤០
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 app.use(express.static(path.join(__dirname, '../public')));
 
 // បន្ទាត់ទី ៤៤
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../public', 'index.html'));
 });
-const path = require('path');
 
 // កំណត់ static folder សម្រាប់ public
 app.use(express.static(path.join(__dirname, 'public')));
