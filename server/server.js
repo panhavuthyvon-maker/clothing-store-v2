@@ -1,13 +1,9 @@
-require('dotenv').config();
 const express = require('express');
-const path = require('path');
-const cors = require('cors');
 const connectDB = require('./config/db');
-
 const app = express();
+
 connectDB();
 
-app.use(cors());
 app.use(express.json());
 
 // Serve Static Uploads & Public
@@ -20,7 +16,7 @@ app.use('/api/products', require('./routes/productRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 
 // Import Product Model
-const Product = require('./models/Product'); // ពិនិត្យមើលឈ្មោះ path ឱ្យត្រូវជាមួយ model របស់អ្នក
+const Product = require('./models/Product');
 
 // DELETE Product តាម ID
 app.delete('/api/products/:id', async (req, res) => {
@@ -28,25 +24,18 @@ app.delete('/api/products/:id', async (req, res) => {
         await Product.findByIdAndDelete(req.params.id);
         res.json({ message: 'លុបទំនិញជោគជ័យ!' });
     } catch (error) {
-        res.status(500).json({ message: 'មិនអាចលុបបានទេ' });
+        res.status(500).json({ message: 'មិនអាចលុបទំនិញទេ' });
     }
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`🔥 Server running on port ${PORT}`));
+
+const path = require('path');
+
+// កំណត់ static folder និង route សម្រាប់ frontend
 app.use(express.static(path.join(__dirname, '../public')));
 
-// បន្ទាត់ទី ៤៤
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../public', 'index.html'));
 });
-
-// កំណត់ static folder សម្រាប់ public
-app.use(express.static(path.join(__dirname, 'public')));
-
-// ធានាថា ពេលចូល localhost:5000/ វានឹងទៅបើក index.html ដាច់ខាត
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-
