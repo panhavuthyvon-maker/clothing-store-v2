@@ -37,12 +37,13 @@ app.listen(PORT, () => console.log(`🔥 Server running on port ${PORT}`));
 const path = require('path');
 
 // កំណត់ static folder
-app.use(express.static(path.join(__dirname, 'public')));
+// បន្ទាត់ទី ៤០
+app.use(express.static(path.join(__dirname, '../public')));
 
-// បន្ថែម Router នេះដើម្បីធានាថាពេលចូល root (/) វាទៅបើក index.html
+// បន្ទាត់ទី ៤៤
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
+    res.sendFile(path.join(__dirname, '../public', 'index.html'));
+});git add .
 const path = require('path');
 
 // កំណត់ static folder សម្រាប់ public
